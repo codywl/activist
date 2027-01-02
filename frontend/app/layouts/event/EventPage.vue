@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
 <template>
   <NuxtLayout name="app">
-    <SidebarLeft v-if="aboveMediumBP" class="fixed top-0 z-20 h-screen" />
+    <SidebarLeft v-if="aboveMediumBP" />
     <div class="grid grid-rows-[1fr_auto] md:h-screen md:overflow-y-scroll">
       <div
         class="bg-layer-0 pt-14 transition-[padding] duration-500 md:pt-0"
