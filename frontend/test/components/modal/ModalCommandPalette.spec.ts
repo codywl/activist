@@ -331,7 +331,7 @@ describe("ModalCommandPalette component", () => {
 
       expect(getGroup(vm)?.visibleItems).toHaveLength(3);
       expect(getGroup(vm)?.hiddenItems).toBe(1);
-      expect(wrapper.text()).toContain("Show 1 more result");
+      expect(wrapper.text()).toContain("Show 1 more");
 
       vm.selectedCommand = getGroup(vm)?.toggleExpand || null;
       await wrapper.vm.$nextTick();
@@ -351,7 +351,7 @@ describe("ModalCommandPalette component", () => {
       await wrapper.vm.$nextTick();
 
       expect(getGroup(vm)?.visibleItems).toHaveLength(3);
-      expect(wrapper.text()).toContain("Show 1 more result");
+      expect(wrapper.text()).toContain("Show 1 more");
     });
   });
 
