@@ -331,14 +331,18 @@ describe("ModalCommandPalette component", () => {
 
       expect(getGroup(vm)?.visibleItems).toHaveLength(3);
       expect(getGroup(vm)?.hiddenItems).toBe(1);
-      expect(wrapper.text()).toContain("Show 1 more");
+      expect(wrapper.text()).toContain(
+        "i18n.components.modal_command_palette.show_more_results"
+      );
 
       vm.selectedCommand = getGroup(vm)?.toggleExpand || null;
       await wrapper.vm.$nextTick();
 
       expect(getGroup(vm)?.visibleItems).toHaveLength(4);
       expect(getGroup(vm)?.hiddenItems).toBe(0);
-      expect(wrapper.text()).toContain("Show less");
+      expect(wrapper.text()).toContain(
+        "i18n.components.modal_command_palette.show_less"
+      );
       expect(routerPushMock).not.toHaveBeenCalled();
     });
 
@@ -351,7 +355,9 @@ describe("ModalCommandPalette component", () => {
       await wrapper.vm.$nextTick();
 
       expect(getGroup(vm)?.visibleItems).toHaveLength(3);
-      expect(wrapper.text()).toContain("Show 1 more");
+      expect(wrapper.text()).toContain(
+        "i18n.components.modal_command_palette.show_more_results"
+      );
     });
   });
 
