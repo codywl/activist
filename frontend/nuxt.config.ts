@@ -31,6 +31,7 @@ export default defineNuxtConfig({
   ssr: false,
   spaLoadingTemplate: true,
 
+  // Note: Set enabled to false to work on ModalCommandPalette as the devtools are mapped to the same hotkey.
   devtools: {
     enabled: true,
   },
