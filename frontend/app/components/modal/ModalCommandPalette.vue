@@ -1,5 +1,4 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
-<!-- Here is a link to command palette resources: https://www.commandpalette.org/ -->
 <template>
   <ModalBase
     @closeModal="closeCommandPalette"
@@ -95,11 +94,13 @@
               >
                 {{
                   expandedTopics.has(group.category)
-                    ? "Show less"
-                    : "Show " +
-                      group.hiddenItems +
-                      " more result" +
-                      (group.hiddenItems > 1 ? "s" : "")
+                    ? t("i18n.components.modal_command_palette.show_less")
+                    : t(
+                        "i18n.components.modal_command_palette.show_more_results",
+                        {
+                          number_of_remaining_results: group.hiddenItems,
+                        }
+                      )
                 }}
               </div>
             </ComboboxOption>
@@ -154,7 +155,7 @@ const filteredCommands = computed(() => {
   return props.paletteData;
 });
 
-// Because we should reset the expansions if something new is typed
+// Because we should reset the expansions if something new is typed.
 watch(searchTerm, (val) => {
   if (val !== "") {
     expandedTopics.value = new Set<string>();
@@ -221,7 +222,7 @@ const closeCommandPalette = () => {
 };
 
 watch(selectedCommand, (val) => {
-  if (val?.action && val?.action.type == "toggleExpandGroup") {
+  if (val?.action && val?.action.type === "toggleExpandGroup") {
     if (!expandedTopics.value.has(val.action.target)) {
       expandedTopics.value.add(val.action.target);
       return;
@@ -229,7 +230,7 @@ watch(selectedCommand, (val) => {
       expandedTopics.value.delete(val.action.target);
       return;
     }
-  } else if (val?.action && val?.action.type == "openModal") {
+  } else if (val?.action && val?.action.type === "openModal") {
     modals.openModal(val.action.target);
   } else if (val?.path) {
     router.push(`/${val.path}`);

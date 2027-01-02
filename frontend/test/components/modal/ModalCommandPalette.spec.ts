@@ -310,7 +310,7 @@ describe("ModalCommandPalette component", () => {
       expect(routerPushMock).not.toHaveBeenCalled();
     });
 
-    // fixtures for the next tests
+    // Fixtures for the next tests.
     type CmdGroup = {
       category: string;
       visibleItems: Command[];
