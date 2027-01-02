@@ -1,10 +1,8 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
 <template>
   <NuxtLayout name="app">
-    <SidebarLeft v-if="aboveMediumBP" class="block" />
-    <div
-      class="flex grid-rows-none flex-col overflow-x-hidden md:grid md:h-screen md:grid-rows-[1fr_auto] md:overflow-y-hidden"
-    >
+    <SidebarLeft v-if="aboveMediumBP" />
+    <div class="flex grid-rows-none flex-col md:grid md:grid-rows-[1fr_auto]">
       <div
         v-if="group && images"
         class="w-full min-w-0 bg-layer-0 pt-8 transition-[padding] duration-500 md:pt-0"

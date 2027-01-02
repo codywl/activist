@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
 <template>
   <NuxtLayout name="app">
-    <SidebarLeft v-if="aboveMediumBP" class="fixed top-0 z-20 h-screen" />
+    <SidebarLeft v-if="aboveMediumBP" />
     <div class="flex grid-rows-none flex-col md:grid md:grid-rows-[1fr_auto]">
       <div
         class="w-full min-w-0 bg-layer-0 pt-14 transition-[padding] duration-500 md:pt-0"
